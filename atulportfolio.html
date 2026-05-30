@@ -1,0 +1,432 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Atul Gour | Executive Tech, Analytics & Creative Portfolio</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* ─── SYSTEM CORE CONFIGURATIONS ─── */
+        :root {
+            --bg-dark: #050507;
+            --card-bg: rgba(13, 13, 18, 0.75);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-gold: #fbbf24;
+            --accent-purple: #a855f7;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+        }
+
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+            font-family: 'Plus Jakarta Sans', sans-serif;  
+            scroll-behavior: smooth;
+        }  
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Fluid Glow Background Layers */
+        .glowing-orbs {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+        .orb { position: absolute; border-radius: 50%; filter: blur(160px); opacity: 0.08; }
+        .orb-1 { top: 5%; right: 5%; width: 500px; height: 500px; background: var(--accent-blue); }
+        .orb-2 { top: 35%; left: 5%; width: 600px; height: 600px; background: var(--accent-purple); }
+        .orb-3 { bottom: 10%; right: 10%; width: 500px; height: 500px; background: var(--accent-cyan); }
+
+        /* Global Layout Structuring */
+        section {
+            padding: 6rem 2rem 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-title span { color: var(--accent-blue); }
+
+        /* ─── 1. NAVBAR SECTION ─── */
+        .glass-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 75px;
+            background: rgba(5, 5, 7, 0.7); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 4rem;
+        }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent-cyan); }
+        .nav-list { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-list a { text-decoration: none; color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+        .nav-list a:hover, .nav-list a.active { color: #fff; }
+
+        /* ─── 2. HERO SECTION ─── */
+        .hero-layout {
+            display: grid; grid-template-columns: 340px 1fr; gap: 3rem; align-items: center; min-height: 85vh; padding-top: 8rem;
+        }
+        .hero-profile-box {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 28px; padding: 2.5rem; text-align: center;
+            box-shadow: 0 24px 50px rgba(0,0,0,0.4);
+        }
+        .profile-frame {
+            width: 170px; height: 170px; margin: 0 auto 1.5rem auto; border-radius: 24px; overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.06); box-shadow: 0 12px 40px rgba(37, 99, 235, 0.25);
+        }
+        .profile-img { width: 100%; height: 100%; background-image: url('image/profile.jpg'); background-size: cover; background-position: center; }
+        .hero-profile-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin-bottom: 0.4rem; }
+        .badge-dynamic { background: rgba(37, 99, 235, 0.15); color: #fff; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; display: inline-block; font-weight: 600; border: 1px solid rgba(37, 99, 235, 0.3); }
+        .handle-text { font-size: 0.85rem; color: var(--text-secondary); opacity: 0.7; }
+        
+        .hero-social-connect { display: flex; justify-content: center; gap: 1rem; margin-top: 1.2rem; }
+        .hero-social-connect a { text-decoration: none; color: var(--text-secondary); font-size: 1.2rem; transition: color 0.3s; }
+        .hero-social-connect a:hover.instagram { color: #e1306c; }
+        .hero-social-connect a:hover.snapchat { color: #fffc00; }
+
+        .hero-details-box {
+            background: linear-gradient(135deg, rgba(16, 24, 48, 0.3), rgba(8, 10, 20, 0.6));
+            border: 1px solid var(--border-color); border-radius: 28px; padding: 3.5rem;
+            display: grid; grid-template-columns: 1fr 260px; gap: 2rem; backdrop-filter: blur(10px);
+        }
+        .hero-banner h3 { font-size: 1.3rem; color: var(--text-secondary); font-weight: 400; }
+        .hero-banner h3 span { color: #fff; font-weight: 600; border-bottom: 2px dashed var(--accent-blue); }
+        .hero-banner h1 { font-family: 'Space Grotesk', sans-serif; font-size: 3.2rem; font-weight: 700; line-height: 1.1; margin: 0.8rem 0; }
+        .typing-container { color: var(--accent-cyan); min-height: 2.5rem; font-size: 1.5rem; font-weight: 600; }
+        .hero-banner p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; margin-top: 1rem; }
+        .canvas-3d-frame { width: 100%; height: 100%; min-height: 260px; position: relative; overflow: hidden; border-radius: 20px; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); }
+        #three-canvas { width: 100%; height: 100%; position: absolute; }
+        .cta-group { display: flex; gap: 1rem; margin-top: 2.5rem; }
+        .action-btn { padding: 0.8rem 1.8rem; border-radius: 12px; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; }
+        .btn-fill { background: #fff; color: #000; border: none; }
+        .btn-fill:hover { opacity: 0.9; transform: scale(1.02); }
+        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: #fff; }
+        .btn-outline:hover { background: rgba(255,255,255,0.03); border-color: #fff; }
+
+        /* ─── 3. ABOUT SECTION ─── */
+        .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .info-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 2.5rem; }
+        .info-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 1.2rem; color: var(--accent-cyan); }
+        .info-card p { color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem; }
+        .personal-details-list { list-style: none; margin-top: 1.2rem; }
+        .personal-details-list li { margin-bottom: 0.8rem; font-size: 1rem; display: flex; gap: 0.5rem; }
+        .personal-details-list strong { color: #fff; min-width: 140px; }
+
+        /* ─── 4. SKILLS SECTION (With Progress Bars) ─── */
+        .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .skills-category { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 2.5rem; }
+        .skills-category h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-blue); padding-left: 0.75rem; }
+        .progress-block { margin-bottom: 1.2rem; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.4rem; font-weight: 500; }
+        .progress-bar-wrap { background: rgba(255,255,255,0.04); height: 8px; border-radius: 10px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; border-radius: 10px; width: 100%; transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1); }
+
+        /* ─── 5. HONORS & AWARDS SECTION ─── */
+        .awards-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1rem; }
+        .award-card { background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(13, 13, 18, 0.8)); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 20px; padding: 2rem; display: flex; align-items: center; gap: 2rem; }
+        .award-icon { font-size: 3rem; color: var(--accent-gold); }
+        .award-info h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; color: #fff; margin-bottom: 0.3rem; }
+        .award-info p { color: var(--text-secondary); font-size: 1.05rem; }
+
+        /* ─── 6. EDUCATION SECTION ─── */
+        .edu-timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+        .edu-node { background: var(--card-bg); border-left: 4px solid var(--accent-purple); padding: 1.8rem 2.2rem; border-radius: 0 22px 22px 0; border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .edu-meta { font-size: 0.8rem; color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .edu-node h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin: 0.3rem 0; }
+        .edu-node p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+
+        /* ─── 10. CONTACT SECTION ─── */
+        .contact-grid { display: grid; grid-template-columns: 400px 1fr; gap: 2.5rem; }
+        .contact-meta-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .contact-channel { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; text-decoration: none; }
+        .channel-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--accent-blue); }
+        .channel-info p { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; }
+        .channel-info h5 { font-size: 1rem; color: #fff; font-weight: 500; margin-top: 0.1rem; }
+        .contact-form { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 2.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        .form-group-full { grid-column: span 2; }
+        .contact-form input, .contact-form textarea { width: 100%; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 0.8rem 1rem; border-radius: 10px; color: #fff; font-size: 0.95rem; outline: none; transition: border 0.3s; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent-blue); }
+        .contact-form textarea { height: 120px; resize: none; }
+
+        /* ─── 11. FOOTER SECTION ─── */
+        .footer-hub { border-top: 1px solid var(--border-color); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 4rem auto 0 auto; position: relative; z-index: 10; }
+        .footer-hub p { font-size: 0.9rem; color: var(--text-secondary); }
+        .footer-socials { display: flex; gap: 1rem; }
+        .footer-socials a { color: var(--text-secondary); font-size: 1.1rem; transition: color 0.3s; text-decoration: none; }
+        .footer-socials a:hover.instagram { color: #e1306c; }
+        .footer-socials a:hover.snapchat { color: #fffc00; }
+
+        /* Responsive Execution Grid */
+        @media (max-width: 1024px) {
+            .hero-layout, .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+            .hero-details-box { grid-template-columns: 1fr; }
+            .glass-header, .footer-hub { padding: 1.5rem; }
+            .glass-header { height: auto; flex-direction: column; gap: 1rem; position: relative; }
+            .nav-list { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+        }
+    </style>
+</head>  
+<body>  
+
+    <div class="glowing-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header class="glass-header">
+        <a href="#" class="logo">ATUL<span>GOUR</span></a>
+        <ul class="nav-list">  
+            <li><a href="#home" class="active">Home</a></li>  
+            <li><a href="#about">About</a></li>  
+            <li><a href="#skills">Skills</a></li>  
+            <li><a href="#education">Education</a></li>  
+            <li><a href="#awards">Awards</a></li>  
+            <li><a href="#contact">Contact</a></li>  
+        </ul>  
+    </header>
+
+    <section class="hero-layout" id="home">
+        <div class="hero-profile-box">
+            <div class="profile-frame">
+                <div class="profile-img"></div>
+            </div>
+            <h2>Atul Gour</h2>
+            <div class="badge-dynamic" id="dynamic-status">Tech & Analytics Executive</div>
+            <div class="handle-text" style="margin-top: 1rem;">@atulgour.in</div>
+            <div class="hero-social-connect">
+                <a href="https://instagram.com/atulgour.in" target="_blank" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://snapchat.com/add/atulgour.in" target="_blank" class="snapchat"><i class="fa-brands fa-snapchat"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-details-box">
+            <div class="hero-banner">
+                <h3>Hi, I am <span>Atul Gour</span></h3>
+                <h1>Unifying Data, Strategy & Creative Code.</h1>
+                <div class="typing-container">
+                    <span class="dynamic-typing">Full-Stack Developer | Financial Strategist</span>
+                </div>
+                <p>Merging the analytical vigor of advanced mathematics with enterprise financial systems engineering (Tally Guru), professional content creation, and administrative marketing strategy.</p>
+                <div class="cta-group">
+                    <a href="#contact" class="action-btn btn-fill">Establish Connection <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#skills" class="action-btn btn-outline">Review Core Skills</a>
+                </div>
+            </div>
+            <div class="canvas-3d-frame">
+                <canvas id="three-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> Executive <span>Profile</span></h2>
+        <div class="about-grid">
+            <div class="info-card">
+                <h3>Personal Paradigm</h3>
+                <p>I operate at the intersection of logical computation, corporate strategy, and high-impact design. My career framework focuses on optimizing backend architectures, structuring secure corporate daybooks, and developing high-end multimedia digital footprints.</p>
+                <ul class="personal-details-list">
+                    <li><strong>Domain Focus:</strong> Systems Code, Business Analytics & Design</li>
+                    <li><strong>Location:</strong> Madhya Pradesh, India</li>
+                    <li><strong>Online Identity:</strong> @atulgour.in</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Strategic Career Goal</h3>
+                <p>To leverage solid postgraduate mathematical foundations combined with professional MBA marketing principles to scale enterprise systems. My objective is to build clean infrastructure bridging complex coding logic, financial management systems, and high-tier content curation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Capability <span>Matrix</span></h2>
+        <div class="skills-grid">
+            <div class="skills-category">
+                <h3>Advanced Software Engineering</h3>
+                <div class="progress-block">
+                    <div class="progress-info"><span>Python (Data Analytics / Logic)</span><span>90%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-cyan); width: 90%;"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-info"><span>Java Standard Edition (OOP Logic)</span><span>85%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-blue); width: 85%;"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-info"><span>MySQL & MS Access (Database Management)</span><span>82%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-purple); width: 82%;"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-info"><span>Web Architecture (HTML5, CSS3, WordPress)</span><span>95%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-cyan); width: 95%;"></div></div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Enterprise Financial & Logic Systems</h3>
+                <div class="progress-block">
+                    <div class="progress-info"><span>Tally Prime & Tally ERP 9 (Guru-Level Bookkeeping)</span><span>98%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-gold); width: 98%;"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-info"><span>Advanced Excel (Financial Modeling & VLOOKUP)</span><span>92%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-blue); width: 92%;"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-info"><span>CorelDraw (Professional Branding & Logos)</span><span>90%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-purple); width: 90%;"></div></div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-info"><span>Adobe Premiere Pro (Professional Video Editing)</span><span>94%</span></div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="background:var(--accent-gold); width: 94%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Academic <span>Foundations</span></h2>
+        <div class="edu-timeline">
+            <div class="edu-node">
+                <div class="edu-meta">Postgraduate - Corporate Strategy</div>
+                <h4>MBA in Marketing</h4>
+                <p>Advanced study of market deployment, organizational structures, brand architecture, and corporate growth strategies.</p>
+            </div>
+            <div class="edu-node">
+                <div class="edu-meta">Postgraduate - Quantitative Research</div>
+                <h4>M.Sc. in Mathematics</h4>
+                <p>Rigorous mathematical foundations specializing in complex systems, advanced calculus, and data matrix computational analytics.</p>
+            </div>
+            <div class="edu-node">
+                <div class="edu-meta">Undergraduate Degree</div>
+                <h4>B.Sc. in Mathematics</h4>
+                <p>Core algorithmic foundations, real numbers analysis, structured linear equations, and mathematical logic frameworks.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <h2 class="section-title"><i class="fa-solid fa-trophy"></i> Merits & <span>Recognition</span></h2>
+        <div class="awards-grid">
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-medal"></i></div>
+                <div class="award-info">
+                    <h4>Best Creative Content Creator</h4>
+                    <p><strong>Influencer Awards 2025</strong> — Recognized for engineering high-impact digital narratives, creative styling, and professional-grade brand media blueprints.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title"><i class="fa-solid fa-envelope"></i> Core <span>Gateway</span></h2>
+        <div class="contact-grid">
+            <div class="contact-meta-box">
+                <div>
+                    <a href="https://instagram.com/atulgour.in" target="_blank" class="contact-channel">
+                        <div class="channel-icon"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="channel-info">
+                            <p>Instagram Handle</p>
+                            <h5>@atulgour.in</h5>
+                        </div>
+                    </a>
+                    <a href="https://snapchat.com/add/atulgour.in" target="_blank" class="contact-channel">
+                        <div class="channel-icon"><i class="fa-brands fa-snapchat"></i></div>
+                        <div class="channel-info">
+                            <p>Snapchat Handle</p>
+                            <h5>@atulgour.in</h5>
+                        </div>
+                    </a>
+                    <div class="contact-channel">
+                        <div class="channel-icon"><i class="fa-solid fa-globe"></i></div>
+                        <div class="channel-info">
+                            <p>Digital Hub</p>
+                            <h5>atulgour.in</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <div class="form-group-full">
+                    <input type="text" placeholder="Subject">
+                </div>
+                <div class="form-group-full">
+                    <textarea placeholder="Your Message Content..."></textarea>
+                </div>
+                <div class="form-group-full">
+                    <button type="submit" class="action-btn btn-fill" style="width: 100%; justify-content: center;">Initialize Transmission</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer-hub">
+        <p>&copy; 2026 Atul Gour. All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="https://instagram.com/atulgour.in" target="_blank" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://snapchat.com/add/atulgour.in" target="_blank" class="snapchat"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // ─── THREE.JS AMBIENT BACKGROUND SYSTEM ───
+        const canvas = document.getElementById('three-canvas');
+        if(canvas) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            
+            const geometry = new THREE.IcosahedronGeometry(1.3, 1);
+            const material = new THREE.MeshBasicMaterial({ color: 0x06b6d4, wireframe: true, transparent: true, opacity: 0.4 });
+            const sphere = new THREE.Mesh(geometry, material);
+            scene.add(sphere);
+            
+            camera.position.z = 3;
+
+            function resizeCanvas() {
+                const width = canvas.parentElement.clientWidth;
+                const height = canvas.parentElement.clientHeight;
+                renderer.setSize(width, height);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                sphere.rotation.x += 0.003;
+                sphere.rotation.y += 0.005;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+    </script>
+</body>  
+</html>
